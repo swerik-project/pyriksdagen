@@ -19,22 +19,43 @@ class TestUtils(unittest.TestCase):
         metadata = infer_metadata("data/200809/prot-200809--041.xml")
 
         self.assertEqual(metadata["number"], 41)
+        self.assertEqual(metadata["year"], 2008)
+        self.assertEqual(metadata["secondary_year"], 2009)
+        self.assertEqual(metadata["document_type"], "prot")
         self.assertIsNone(metadata["part"])
 
         metadata = infer_metadata("data/200809/prot-200809---041.xml")
 
         self.assertEqual(metadata["number"], 41)
+        self.assertEqual(metadata["document_type"], "prot")
         self.assertIsNone(metadata["part"])
 
         metadata = infer_metadata("data/1958/prot-1958-a-ak--017-02.xml")
 
         self.assertEqual(metadata["number"], 17)
+        self.assertEqual(metadata["chamber"], "Andra kammaren")
+        self.assertEqual(metadata["document_type"], "prot")
         self.assertEqual(metadata["part"], 2)
+
+        metadata = infer_metadata("prot-1867--fk--0424.xml")
+
+        self.assertEqual(metadata["number"], 424)
+        self.assertEqual(metadata["year"], 1867)
+        self.assertEqual(metadata["chamber"], "Första kammaren")
+        self.assertEqual(metadata["document_type"], "prot")
 
         metadata = infer_metadata("data/motions/mot-2024-25--123.xml")
 
         self.assertEqual(metadata["number"], 123)
+        self.assertEqual(metadata["year"], 2024)
+        self.assertEqual(metadata["document_type"], "mot")
         self.assertIsNone(metadata["part"])
+
+        metadata = infer_metadata("mot-199495-UU-00805.xml")
+        self.assertEqual(metadata["number"], 805)
+        self.assertEqual(metadata["year"], 1994)
+        self.assertEqual(metadata["secondary_year"], 1995)
+        self.assertEqual(metadata["committee"], "UU")
 
     def test_uuid_creation(self):
         seed1 = "test1"
